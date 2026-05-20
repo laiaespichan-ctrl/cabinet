@@ -9,6 +9,7 @@ $controller = new UserController();
 $error = "";
 $exito = "";
 
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
  // 1.2 Actualizar datos
