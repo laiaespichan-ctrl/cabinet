@@ -54,9 +54,7 @@ class UserController {
         header("Location: ../View/login_Admin.php");
         exit();
     }
-git add .
-git commit -m "arreglo UserController, añado actualizar y eliminar"
-git push
+
 // ACTUALIZAR DATOS PERSONALES 
     public function actualizarDatos($id, $nombre, $ciudad, $edad, $preferencias) {
         $sql  = "UPDATE usuarios SET nombre = :nombre, ciudad = :ciudad, edad = :edad, preferencias = :preferencias WHERE id = :id";
