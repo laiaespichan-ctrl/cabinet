@@ -1,5 +1,5 @@
 <?php
-require_once "UserController.php";
+require_once "../Controller/UserController.php";
 $controller = new UserController();
 session_start();
 
@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error = "Todos los campos son obligatorios";
     } else {
 
-        require_once "conexion.php";
+       require_once "../Model/conexion.php";
 
         $datos = [
     "nombre" => $usuario,

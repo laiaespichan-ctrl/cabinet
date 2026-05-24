@@ -1,14 +1,13 @@
 <?php
 require_once "../Model/conexion.php";
 
-class EventoController {
+class EventController {
 
     private $db;
 
     public function __construct() {
         global $conexion;
-        $this->db = $conexion;
-    }
+        $this->db = $conexion;  }
 
     // CREAR evento
     public function crear($titulo, $descripcion, $fecha, $ciudad) {
@@ -23,7 +22,7 @@ class EventoController {
         ]);
     }
 
-    // LEER todos los eventos
+    // LEER TODOS
     public function listar() {
         $sql  = "SELECT * FROM eventos ORDER BY fecha ASC";
         $stmt = $this->db->prepare($sql);
@@ -31,7 +30,7 @@ class EventoController {
         return $stmt->fetchAll();
     }
 
-    // LEER un evento
+    // LEER UNO
     public function buscarPorId($id) {
         $sql  = "SELECT * FROM eventos WHERE id = :id";
         $stmt = $this->db->prepare($sql);
@@ -39,19 +38,19 @@ class EventoController {
         return $stmt->fetch();
     }
 
-    // ACTUALIZAR evento
+    // ACTUALIZAR 
     public function actualizar($id, $titulo, $descripcion, $fecha, $ciudad) {
         $sql  = "UPDATE eventos SET titulo = :titulo, descripcion = :descripcion, 
                  fecha = :fecha, ciudad = :ciudad WHERE id = :id";
       $stmt = $this->db->prepare($sql);
         return $stmt->execute([
       ':titulo'      => $titulo,
-    ':descripcion' => $descripcion,
-            ':fecha'       => $fecha,
-            ':ciudad'      => $ciudad,
-            ':id'          => $id
+      ':descripcion' => $descripcion,
+      ':fecha'       => $fecha,
+     ':ciudad'      => $ciudad,
+      ':id'          => $id
         ]);}
-    // ELIMINAR evento
+    // ELIMINAR 
     public function eliminar($id) {
         $sql  = "DELETE FROM eventos WHERE id = :id";
         $stmt = $this->db->prepare($sql);

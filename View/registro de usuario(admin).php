@@ -1,5 +1,5 @@
 <?php
-require_once "UserController.php";
+require_once "../Controller/UserController.php";
 $controller = new UserController();
 session_start();
 

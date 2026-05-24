@@ -17,8 +17,7 @@ class UserController {
         $stmt->execute([':email' => $email]);
         $user = $stmt->fetch();
 
-        if ($user && password_verify($password, $user['password'])) {
-            session_start();
+    if ($user && password_verify($password, $user['password'])) {
             $_SESSION['id']     = $user['id'];
             $_SESSION['nombre'] = $user['nombre'];
             $_SESSION['rol']    = $user['rol'];
@@ -48,7 +47,6 @@ class UserController {
 
     // LOGOUT
     public function logout() {
-        session_start();
         session_unset();
         session_destroy();
         header("Location: ../View/login_Admin.php");
