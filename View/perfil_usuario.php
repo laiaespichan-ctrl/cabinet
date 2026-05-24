@@ -12,7 +12,7 @@ $exito = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    // 1.2 Actualizar datos
+    // Actalizar datos
     if (isset($_POST['accion']) && $_POST['accion'] === 'datos') {
         $ok = $controller->actualizarDatos(
             $_SESSION['id'],
@@ -29,7 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
-    // 1.3 Cambiar password
+    // Cambiar password
     if (isset($_POST['accion']) && $_POST['accion'] === 'password') {
         $ok = $controller->cambiarPassword(
             $_SESSION['id'],
@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
-    // 1.4 Eliminar cuenta
+    //Eliminar cuenta
     if (isset($_POST['accion']) && $_POST['accion'] === 'eliminar') {
         $controller->eliminarCuenta($_SESSION['id']);
         session_destroy();
@@ -71,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <p style="color:red;"><?= $error ?></p>
     <?php endif; ?>
 
-    <!-- 1.2 Cambiar datos -->
+    <!-- Cambiar datos -->
     <h3>Cambiar datos personales</h3>
     <form action="" method="POST">
         <input type="hidden" name="accion" value="datos">
@@ -89,7 +89,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <br>
 
-    <!-- 1.3 Cambiar password -->
+    <!-- Cambiar password -->
     <h3>Cambiar contraseña</h3>
     <form action="" method="POST">
         <input type="hidden" name="accion" value="password">
@@ -100,7 +100,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <br>
 
-    <!-- 1.4 Eliminar cuenta -->
+    <!-- Eliminar cuenta -->
     <h3>Darse de baja</h3>
     <form action="" method="POST" onsubmit="return confirm('¿Seguro que quieres eliminar tu cuenta?');">
         <input type="hidden" name="accion" value="eliminar">
